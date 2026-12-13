@@ -1,16 +1,41 @@
-# React + Vite
+# E-KHEL – Esports Tournament Management Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+E-KHEL is a web-based esports tournament management platform designed to help gaming communities organise, manage and participate in esports tournaments more easily.
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The platform aims to bring players, organisers, administrators and spectators together in one place to improve the tournament management experience.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js – JavaScript runtime
+- Express.js – Web application framework
+- EJS – Server-side templating engine
+- HTML5 – Website structure
+- CSS3 – Website styling
+- JavaScript – Frontend functionality
+- Git and GitHub – Version control
 
-## Expanding the ESLint configuration
+## Current Development Progress
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The initial project setup has been completed.
+
+- Configured the Node.js project environment.
+- Installed Express.js and EJS.
+- Installed Nodemon for development.
+- Configured the Express server.
+- Set up EJS as the view engine.
+- Configured static file serving.
+- Created the initial E-KHEL homepage.
+- Added basic homepage styling.
+- Removed the unused React and Vite starter files.
+
+## Project Status
+
+Currently in the initial development stage. The Express server and basic E-KHEL homepage have been implemented. Further platform features will be developed progressively.
+
+## Author
+
+Prajwal Kafle
+
+BSc (Hons) Computing
