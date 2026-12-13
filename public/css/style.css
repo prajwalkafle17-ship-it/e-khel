@@ -1,0 +1,108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101018;
+    color: #ffffff;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #171722;
+}
+
+.logo {
+    color: #a855f7;
+    font-size: 28px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-button,
+.primary-button {
+    background: #9333ea;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background: linear-gradient(120deg, #171722, #29203d);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #c084fc;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: #c4c4d0;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.tournaments {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.tournaments h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.tournaments > p {
+    color: #aaa;
+}
+
+.tournament-card {
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 400px;
+    background: #20202d;
+    border-radius: 10px;
+}
+
+.tournament-card p {
+    color: #aaa;
+    margin-top: 10px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #171722;
+    color: #aaa;
+}
