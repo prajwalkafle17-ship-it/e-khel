@@ -1,55 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>E-KHEL | Esports Tournament Platform</title>
+
     <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/script.js" defer></script>
 </head>
+
 <body>
 
+    <!-- Navigation Bar -->
     <nav class="navbar">
-        <h2 class="logo">E-KHEL</h2>
+        <a href="/" class="logo">
+            <span class="logo-icon">🎮</span>
+            <span>E-KHEL</span>
+        </a>
 
         <div class="nav-links">
-            <a href="/">Home</a>
+            <a href="/" class="active">Home</a>
             <a href="#tournaments">Tournaments</a>
             <a href="#about">About</a>
+            <a href="#contact">Contact</a>
         </div>
 
-        <a href="#tournaments" class="nav-button">Explore Tournaments</a>
+        <div class="nav-actions">
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="signup-btn">Sign Up</a>
+        </div>
     </nav>
 
+
+    <!-- Hero Section -->
     <section class="hero">
+
         <div class="hero-content">
-            <p class="tagline">YOUR GAME. YOUR COMMUNITY. YOUR VICTORY.</p>
 
-            <h1>Compete. Connect.<br>Become a Champion.</h1>
+            <span class="hero-tag">
+                ● Centralized Esports Tournament Platform
+            </span>
 
-            <p class="description">
-                E-KHEL brings gaming communities together.
-                Discover tournaments, compete with players
-                and experience esports in one place.
+            <h1>
+                Compete. Connect.<br>
+                Become a Champion.
+            </h1>
+
+            <p class="hero-description">
+                E-KHEL brings gaming communities, university leagues,
+                and tournament organizers together in one structured
+                platform—manage registrations, track match schedules,
+                and engage spectators effortlessly.
             </p>
 
-            <a href="#tournaments" class="primary-button">
-                Explore Tournaments
-            </a>
+            <div class="hero-buttons">
+                <a href="#tournaments" class="primary-btn">
+                    🏆 Browse Tournaments
+                </a>
+
+                <a href="/register" class="secondary-btn">
+                    Register as Organizer
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h2>48+</h2>
+                    <p>Active Tournaments</p>
+                </div>
+
+                <div>
+                    <h2>3,420</h2>
+                    <p>Registered Players</p>
+                </div>
+
+                <div>
+                    <h2>4 Roles</h2>
+                    <p>Unified Workflow</p>
+                </div>
+            </div>
+
         </div>
+
+
+        <!-- Featured Event -->
+        <div class="hero-image-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200"
+                alt="Esports gaming event"
+            >
+
+            <div class="event-info">
+                <div>
+                    <span class="event-label">FEATURED EVENT</span>
+                    <h3>Valorant Campus Cup 2026 — Finals Weekend</h3>
+                </div>
+
+                <span class="event-status">● Open</span>
+            </div>
+
+        </div>
+
     </section>
 
+
+    <!-- Temporary tournament section -->
     <section class="tournaments" id="tournaments">
-        <h2>Discover Tournaments</h2>
-        <p>Get ready to compete in your favourite games.</p>
+        <h2>Featured Tournaments</h2>
+        <p>Join upcoming community and collegiate competitions open for registration.</p>
 
-        <div class="tournament-card">
-            <h3>Coming Soon</h3>
-            <p>Exciting esports tournaments will appear here.</p>
+        <div class="tournament-placeholder">
+            Tournament cards will be added in the next step.
         </div>
     </section>
+
 
     <footer id="about">
-        <p>&copy; <%= new Date().getFullYear() %> E-KHEL. All rights reserved.</p>
+        <p>© <%= new Date().getFullYear() %> E-KHEL. All rights reserved.</p>
     </footer>
 
 </body>
