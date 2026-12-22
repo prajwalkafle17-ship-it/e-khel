@@ -1,4 +1,3 @@
-
 /* ==============================
    GLOBAL STYLES
 ============================== */
@@ -261,20 +260,216 @@ a {
     margin-bottom: 10px;
 }
 
-.tournaments > p {
+.tournaments>p {
     color: #aaaaba;
     font-size: 14px;
 }
 
-.tournament-placeholder {
-    margin-top: 25px;
-    padding: 35px;
-    text-align: center;
+
+/* ==============================
+   SECTION HEADING
+============================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.section-heading p {
+    color: #aaaaba;
+    font-size: 14px;
+}
+
+.view-all {
+    color: #a77aff;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* ==============================
+   TOURNAMENT GRID
+============================== */
+
+.tournament-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tournament-card {
     background: #1d1d2a;
     border: 1px solid #303043;
     border-radius: 12px;
-    color: #aaaaba;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
 }
+
+.tournament-card:hover {
+    transform: translateY(-5px);
+    border-color: #7540c9;
+}
+
+.tournament-image {
+    height: 165px;
+    position: relative;
+    overflow: hidden;
+}
+
+.tournament-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+
+.tournament-card:hover .tournament-image img {
+    transform: scale(1.05);
+}
+
+
+/* ==============================
+   STATUS BADGES
+============================== */
+
+.status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.status-badge.open {
+    background: #07543d;
+    color: #65e8b5;
+}
+
+.status-badge.live {
+    background: #702e37;
+    color: #ff9ca6;
+}
+
+.status-badge.closing {
+    background: #66501a;
+    color: #ffe08a;
+}
+
+
+/* ==============================
+   TOURNAMENT INFORMATION
+============================== */
+
+.tournament-content {
+    padding: 17px;
+}
+
+.game-name {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.valorant {
+    color: #a77aff;
+}
+
+.cs {
+    color: #5b9dff;
+}
+
+.dota {
+    color: #bb85ff;
+}
+
+.tournament-content h3 {
+    font-size: 16px;
+    margin: 11px 0;
+}
+
+.tournament-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aaaaba;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   TOURNAMENT BUTTONS
+============================== */
+
+.card-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.details-btn,
+.join-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 5px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.details-btn {
+    background: #29293b;
+}
+
+.details-btn:hover {
+    background: #39394e;
+}
+
+.join-btn {
+    background: #803cf2;
+}
+
+.join-btn:hover {
+    background: #985fff;
+}
+
+
+/* ==============================
+   TOURNAMENT RESPONSIVENESS
+============================== */
+
+@media (max-width: 900px) {
+
+    .tournament-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tournament-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
 
 
 /* ==============================
