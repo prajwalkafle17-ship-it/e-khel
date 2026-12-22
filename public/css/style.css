@@ -620,3 +620,74 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==============================
+   PLATFORM ROLES SECTION
+============================== */
+
+.platform-roles {
+    padding: 55px 4%;
+    border-bottom: 1px solid #292938;
+}
+
+.platform-roles .section-heading {
+    margin-bottom: 28px;
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.role-card {
+    background: #1d1d2a;
+    border: 1px solid #303043;
+    border-radius: 12px;
+    padding: 22px 18px;
+    transition: 0.3s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    border-color: #803cf2;
+}
+
+.role-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #38206a;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+.role-card h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.role-card p {
+    color: #aaaaba;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Responsive role cards */
+
+@media (max-width: 900px) {
+    .roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+}
