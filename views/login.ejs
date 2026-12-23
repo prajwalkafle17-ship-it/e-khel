@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | E-KHEL</title>
+
+    <link rel="stylesheet" href="/css/auth.css">
+    <script src="/js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- Header -->
+    <header class="auth-header">
+
+        <a href="/" class="auth-logo">
+            <span class="auth-logo-icon">🎮</span>
+            <span>E-KHEL</span>
+        </a>
+
+        <a href="/" class="back-home">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- Login Container -->
+    <main class="auth-main">
+
+        <div class="auth-card">
+
+            <span class="auth-badge">EXISTING MEMBER</span>
+
+            <h1>Sign In to E-KHEL</h1>
+
+            <p class="auth-description">
+                Access your player, organizer, spectator,
+                or admin dashboard.
+            </p>
+
+
+            <!-- Login Form -->
+            <form class="auth-form" id="loginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+
+                        <input type="email" id="email" name="email" placeholder="Enter your email address"
+                            autocomplete="email" required>
+                    </div>
+
+                    <small class="validation-message" id="emailMessage"></small>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+
+                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                            Show
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- Remember Me and Forgot Password -->
+                <div class="form-options">
+
+                    <label class="remember-option">
+                        <input type="checkbox" name="remember" id="remember">
+                        <span>Keep me signed in</span>
+                    </label>
+
+                    <a href="#" class="forgot-link">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="auth-submit">
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <!-- Registration Link -->
+            <div class="auth-switch">
+                <p>
+                    New to E-KHEL?
+                    <a href="/register">
+                        Create an account →
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+        E-KHEL Tournament Management Platform · Secure Role-Based Access
+    </footer>
+
+</body>
+
+</html>
