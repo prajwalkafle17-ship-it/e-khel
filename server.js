@@ -25,6 +25,10 @@ app.get('/login', (req, res) => {
     res.render('login');
 });
 
+// Registration Page
+app.get('/register', (req, res) => {
+    res.render('register');
+});
 // Start server
 app.listen(PORT, () => {
     console.log(`E-KHEL server running at http://localhost:${PORT}`);
