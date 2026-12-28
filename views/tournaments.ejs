@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-KHEL | Tournaments</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/tournaments.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">🎮</span>
+            <span>E-KHEL</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/tournaments" class="active">Tournaments</a>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="signup-btn">Sign Up</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Tournament Listing -->
+    <main class="listing-container">
+
+        <div class="listing-heading">
+            <h1>Browse Esports Tournaments</h1>
+            <p>
+                Find open competitions, check participant slots,
+                and register your team.
+            </p>
+        </div>
+
+
+        <!-- Search and Filters -->
+        <div class="tournament-filters">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input type="text" id="tournamentSearch" placeholder="Search tournaments by name or game...">
+            </div>
+
+
+            <div class="filter-actions">
+
+                <select id="gameFilter">
+                    <option value="all">All Games</option>
+                    <option value="valorant">Valorant</option>
+                    <option value="counter-strike 2">Counter-Strike 2</option>
+                    <option value="dota 2">Dota 2</option>
+                    <option value="rocket league">Rocket League</option>
+                    <option value="bgmi">BGMI</option>
+                </select>
+
+
+                <div class="status-filters">
+
+                    <button class="filter-btn active" data-status="all">
+                        All
+                    </button>
+
+                    <button class="filter-btn" data-status="open">
+                        Open
+                    </button>
+
+                    <button class="filter-btn" data-status="live">
+                        Live
+                    </button>
+
+                    <button class="filter-btn" data-status="upcoming">
+                        Upcoming
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Tournament Cards -->
+        <div class="listing-grid" id="tournamentGrid">
+
+            <% tournaments.forEach(tournament=> { %>
+
+                <div class="listing-card" data-title="<%= tournament.title.toLowerCase() %>"
+                    data-game="<%= tournament.game.toLowerCase() %>" data-status="<%= tournament.status %>">
+
+                    <!-- Empty image area matching reference -->
+                    <div class="listing-card-image">
+
+                        <span class="listing-status <%= tournament.status %>">
+                            <%= tournament.statusLabel %>
+                        </span>
+
+                    </div>
+
+
+                    <div class="listing-card-content">
+
+                        <span class="listing-game <%= tournament.gameClass %>">
+                            <%= tournament.game.toUpperCase() %> · <%= tournament.format %>
+                        </span>
+
+                        <h3>
+                            <%= tournament.title %>
+                        </h3>
+
+                        <div class="listing-meta">
+                            <span>
+                                <%= tournament.date %>
+                            </span>
+
+                            <span>
+                                <%= tournament.registered %> /
+                                    <%= tournament.capacity %>
+                                        <%= tournament.game==='Valorant' || tournament.game==='Counter-Strike 2' ||
+                                            tournament.game==='Dota 2' ? 'Teams' : tournament.game==='BGMI' ? 'Squads'
+                                            : 'Teams' %>
+                            </span>
+                        </div>
+
+
+                        <div class="listing-buttons">
+
+                            <a href="/tournaments/<%= tournament.id %>" class="listing-details-btn">
+                                View Details
+                            </a>
+
+                            <% if (tournament.status==='live' ) { %>
+
+                                <a href="/tournaments/<%= tournament.id %>" class="listing-join-btn">
+                                    Spectate Live
+                                </a>
+
+                                <% } else { %>
+
+                                    <a href="/tournaments/<%= tournament.id %>" class="listing-join-btn">
+                                        Join Tournament
+                                    </a>
+
+                                    <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <% }) %>
+
+        </div>
+
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults">
+            <h3>No tournaments found</h3>
+            <p>Try changing your search or filters.</p>
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="listing-footer">
+
+        <p>E-KHEL · Esports Tournament Management Platform</p>
+
+        <p id="tournamentCount">
+            Showing <%= tournaments.length %> of <%= tournaments.length %> Tournaments
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

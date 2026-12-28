@@ -782,3 +782,351 @@ footer {
         flex-direction: column;
     }
 }
+
+/* ==============================
+   TOURNAMENT LISTING PAGE
+============================== */
+
+.listing-container {
+    padding: 35px 2.5% 65px;
+    min-height: calc(100vh - 140px);
+}
+
+.listing-heading {
+    margin-bottom: 32px;
+}
+
+.listing-heading h1 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.listing-heading p {
+    color: #aaaaba;
+    font-size: 15px;
+}
+
+
+/* Search and Filters */
+
+.tournament-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px;
+    margin-bottom: 32px;
+    background: #1d1d2a;
+    border: 1px solid #303043;
+    border-radius: 12px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 40%;
+    padding: 10px 13px;
+    border: 1px solid #38384b;
+    border-radius: 9px;
+    background: #171722;
+}
+
+.search-box span {
+    color: #9999aa;
+    font-size: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #858596;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-actions select {
+    background: #171722;
+    color: #eeeef5;
+    border: 1px solid #38384b;
+    padding: 10px 13px;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.status-filters {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: #171722;
+    border: 1px solid #38384b;
+    border-radius: 9px;
+}
+
+.filter-btn {
+    border: none;
+    background: transparent;
+    color: #c0c0ce;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover {
+    color: white;
+}
+
+.filter-btn.active {
+    background: #803cf2;
+    color: white;
+}
+
+
+/* Listing Grid */
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.listing-card {
+    background: #1d1d2a;
+    border: 1px solid #303043;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    min-width: 0;
+}
+
+.listing-card:hover {
+    border-color: #7540c9;
+    transform: translateY(-3px);
+}
+
+
+/* Empty Image Area */
+
+.listing-card-image {
+    height: 190px;
+    background: #1d1d2a;
+    position: relative;
+}
+
+.listing-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.listing-status.open {
+    background: #07543d;
+    color: #65e8b5;
+}
+
+.listing-status.live {
+    background: #702e37;
+    color: #ff9ca6;
+}
+
+.listing-status.closing {
+    background: #66501a;
+    color: #ffe08a;
+}
+
+.listing-status.upcoming {
+    background: #35354a;
+    color: #c4c4d6;
+}
+
+
+/* Card Content */
+
+.listing-card-content {
+    padding: 10px 24px 24px;
+}
+
+.listing-game {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.listing-game.valorant,
+.listing-game.dota {
+    color: #a77aff;
+}
+
+.listing-game.cs,
+.listing-game.rocket {
+    color: #5b9dff;
+}
+
+.listing-game.bgmi {
+    color: #a77aff;
+}
+
+.listing-card-content h3 {
+    font-size: 19px;
+    margin: 10px 0 13px;
+}
+
+.listing-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #aaaaba;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+
+/* Card Buttons */
+
+.listing-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.listing-details-btn,
+.listing-join-btn {
+    flex: 1;
+    text-align: center;
+    padding: 11px 5px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.listing-details-btn {
+    background: #29293b;
+}
+
+.listing-details-btn:hover {
+    background: #39394e;
+}
+
+.listing-join-btn {
+    background: #803cf2;
+}
+
+.listing-join-btn:hover {
+    background: #985fff;
+}
+
+
+/* No Results */
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 60px 15px;
+    color: #aaaaba;
+}
+
+.no-results h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+
+/* Listing Footer */
+
+.listing-footer {
+    min-height: 70px;
+    padding: 20px 2.5%;
+    border-top: 1px solid #303043;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: #aaaaba;
+    font-size: 13px;
+}
+
+
+/* Responsive Listing */
+
+@media (max-width: 1000px) {
+
+    .tournament-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .filter-actions {
+        justify-content: space-between;
+    }
+
+    .listing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .listing-container {
+        padding: 30px 5%;
+    }
+
+    .listing-heading h1 {
+        font-size: 25px;
+    }
+
+    .filter-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-actions select {
+        width: 100%;
+    }
+
+    .status-filters {
+        justify-content: space-between;
+    }
+
+    .filter-btn {
+        padding: 8px 9px;
+    }
+
+    .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-card-image {
+        height: 180px;
+    }
+
+    .listing-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
