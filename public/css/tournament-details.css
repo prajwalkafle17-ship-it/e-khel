@@ -1,0 +1,292 @@
+/* ==============================
+   TOURNAMENT DETAILS PAGE
+============================== */
+
+.details-page {
+    padding: 35px 5% 60px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.back-link {
+    display: inline-block;
+    color: #aaaaba;
+    font-size: 13px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #a77aff;
+}
+
+/* TOURNAMENT HERO */
+
+.details-hero {
+    min-height: 300px;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #292044, #1d1d2a 70%);
+    border: 1px solid #39304f;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.details-hero-content {
+    max-width: 750px;
+}
+
+.details-game {
+    display: inline-block;
+    color: #c4a4ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.details-hero h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 12px;
+}
+
+.organizer {
+    color: #aaaaba;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.organizer strong {
+    color: #d3baff;
+}
+
+.hero-details-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #c0c0ce;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.join-tournament-btn,
+.sidebar-join-btn {
+    display: inline-block;
+    background: #803cf2;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.join-tournament-btn:hover,
+.sidebar-join-btn:hover {
+    background: #985fff;
+}
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.details-main,
+.details-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* CONTENT CARDS */
+
+.details-card {
+    background: #1d1d2a;
+    border: 1px solid #303043;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.details-card h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.details-card h3 {
+    font-size: 15px;
+    margin: 23px 0 13px;
+}
+
+.details-card p {
+    color: #aaaaba;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.details-card ul {
+    padding-left: 20px;
+    color: #aaaaba;
+}
+
+.details-card li {
+    font-size: 13px;
+    line-height: 2;
+    padding-left: 5px;
+}
+
+/* REGISTRATION DETAILS */
+
+.registration-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #303043;
+    font-size: 12px;
+}
+
+.registration-item span {
+    color: #aaaaba;
+}
+
+.registration-item strong {
+    color: #f5f5fa;
+    text-align: right;
+}
+
+.registration-item .open-status {
+    color: #65e8b5;
+}
+
+.sidebar-join-btn {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+}
+
+/* EVENT SCHEDULE */
+
+.schedule-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 420px;
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #303043;
+    font-size: 12px;
+}
+
+.schedule-table th {
+    color: #aaaaba;
+    font-weight: bold;
+}
+
+.schedule-table td {
+    color: #d8d8e3;
+}
+
+/* REGISTERED TEAMS */
+
+.team-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid #303043;
+}
+
+.team-avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #38206a;
+    color: #d4b8ff;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.team-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.team-item strong {
+    font-size: 13px;
+}
+
+.team-item small {
+    color: #aaaaba;
+    font-size: 11px;
+}
+
+.more-teams {
+    margin-top: 15px;
+    font-size: 12px !important;
+    color: #a77aff !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+    }
+}
+
+@media (max-width: 600px) {
+    .details-page {
+        padding: 25px 5% 40px;
+    }
+
+    .details-hero {
+        padding: 25px 20px;
+        min-height: auto;
+    }
+
+    .details-hero h1 {
+        font-size: 28px;
+    }
+
+    .hero-details-meta {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .details-card {
+        padding: 19px;
+    }
+
+    .details-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 12px 8px;
+    }
+}

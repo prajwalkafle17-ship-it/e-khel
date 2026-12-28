@@ -1,0 +1,266 @@
+/* ==============================
+   TOURNAMENT LISTING PAGE
+============================== */
+
+.tournament-listing {
+    padding: 55px 5%;
+    min-height: 80vh;
+}
+
+.listing-heading {
+    margin-bottom: 30px;
+}
+
+.listing-heading h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.listing-heading p {
+    color: #aaaaba;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* SEARCH AND FILTERS */
+
+.tournament-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.tournament-search {
+    flex: 1;
+    min-width: 230px;
+    padding: 13px 16px;
+    border: 1px solid #303043;
+    border-radius: 9px;
+    background: #1d1d2a;
+    color: #f5f5fa;
+    outline: none;
+    font-size: 13px;
+}
+
+.tournament-search:focus,
+.game-filter:focus {
+    border-color: #803cf2;
+}
+
+.game-filter {
+    min-width: 170px;
+    padding: 13px;
+    border: 1px solid #303043;
+    border-radius: 9px;
+    background: #1d1d2a;
+    color: #f5f5fa;
+    outline: none;
+    font-size: 13px;
+}
+
+/* STATUS TABS */
+
+.status-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.status-tab {
+    padding: 10px 19px;
+    background: #1d1d2a;
+    border: 1px solid #303043;
+    border-radius: 8px;
+    color: #aaaaba;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.status-tab:hover {
+    border-color: #803cf2;
+    color: white;
+}
+
+.status-tab.active {
+    background: #803cf2;
+    border-color: #803cf2;
+    color: white;
+}
+
+/* TOURNAMENT GRID */
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.listing-card {
+    background: #1d1d2a;
+    border: 1px solid #303043;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.listing-card:hover {
+    transform: translateY(-5px);
+    border-color: #803cf2;
+}
+
+/* EMPTY CARD BANNER */
+
+.listing-card-banner {
+    height: 175px;
+    background: #252535;
+    position: relative;
+}
+
+/* STATUS BADGES */
+
+.listing-status {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.listing-status.open {
+    background: #07543d;
+    color: #65e8b5;
+}
+
+.listing-status.live {
+    background: #702e37;
+    color: #ff9ca6;
+}
+
+.listing-status.closing {
+    background: #66501a;
+    color: #ffe08a;
+}
+
+.listing-status.upcoming {
+    background: #29294d;
+    color: #aaaaff;
+}
+
+/* CARD CONTENT */
+
+.listing-card-content {
+    padding: 18px;
+}
+
+.listing-game {
+    font-size: 10px;
+    font-weight: bold;
+    color: #a77aff;
+    letter-spacing: 0.5px;
+}
+
+.listing-card-content h3 {
+    font-size: 16px;
+    margin: 12px 0;
+    line-height: 1.4;
+}
+
+.listing-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aaaaba;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+/* CARD BUTTONS */
+
+.listing-buttons {
+    display: flex;
+    gap: 9px;
+}
+
+.listing-details-btn,
+.listing-action-btn {
+    flex: 1;
+    text-align: center;
+    padding: 11px 6px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.listing-details-btn {
+    background: #29293b;
+    color: white;
+}
+
+.listing-details-btn:hover {
+    background: #39394e;
+}
+
+.listing-action-btn {
+    background: #803cf2;
+    color: white;
+}
+
+.listing-action-btn:hover {
+    background: #985fff;
+}
+
+/* RESULT COUNT */
+
+.listing-result-count {
+    margin-top: 25px;
+    color: #858596;
+    font-size: 12px;
+}
+
+.no-tournaments {
+    display: none;
+    padding: 40px 15px;
+    text-align: center;
+    color: #aaaaba;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .listing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .tournament-listing {
+        padding: 40px 5%;
+    }
+
+    .listing-heading h1 {
+        font-size: 26px;
+    }
+
+    .tournament-filters {
+        flex-direction: column;
+    }
+
+    .tournament-search,
+    .game-filter {
+        width: 100%;
+    }
+
+    .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-meta {
+        flex-wrap: wrap;
+    }
+}

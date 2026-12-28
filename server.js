@@ -1,3 +1,4 @@
+
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -113,7 +114,12 @@ app.get('/tournaments', (req, res) => {
     });
 });
 
+// Tournament Details route
+app.get('/tournament-details', (req, res) => {
+    res.render('tournament-details');
+});
+
 // Start server
 app.listen(PORT, () => {
     console.log(`E-KHEL server running at http://localhost:${PORT}`);
-}); 
+});
