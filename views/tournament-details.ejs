@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tournament Details | E-KHEL</title>
+
+    <title>E-KHEL | <%= tournament.title %>
+    </title>
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/tournament-details.css">
@@ -12,7 +14,7 @@
 
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!-- Navigation Bar -->
     <nav class="navbar">
         <a href="/" class="logo">
             <span class="logo-icon">🎮</span>
@@ -34,192 +36,206 @@
 
     <main class="details-page">
 
-        <!-- BACK LINK -->
+        <!-- Back Link -->
         <a href="/tournaments" class="back-link">
             ← Back to Tournaments
         </a>
 
-        <!-- TOURNAMENT HERO -->
+        <!-- Tournament Hero -->
         <section class="details-hero">
             <div class="details-hero-content">
-                <span class="details-game">VALORANT · 5V5</span>
 
-                <h1>Valorant Campus Cup 2026</h1>
+                <span class="listing-status <%= tournament.status %>">
+                    <%= tournament.statusLabel %>
+                </span>
+
+                <p class="details-game">
+                    <%= tournament.game.toUpperCase() %> · <%= tournament.format %>
+                </p>
+
+                <h1>
+                    <%= tournament.title %>
+                </h1>
 
                 <p class="organizer">
-                    Organized by <strong>E-KHEL Gaming Community</strong>
+                    Organized by E-KHEL Gaming Community
                 </p>
 
                 <div class="hero-details-meta">
-                    <span>📅 December 22, 2026</span>
-                    <span>👥 24 / 32 Teams Registered</span>
-                    <span>🟢 Registration Open</span>
+                    <span>📅 <%= tournament.date %></span>
+
+                    <span>
+                        👥 <%= tournament.registered %> /
+                            <%= tournament.capacity %>
+                                <%= tournament.game==='BGMI' ? 'Squads' : tournament.format==='1V1' ? 'Players'
+                                    : 'Teams' %>
+                    </span>
                 </div>
 
-                <a href="#" class="join-tournament-btn">
-                    Join Tournament →
+                <a href="#registration" class="join-tournament-btn">
+                    View Registration Details
                 </a>
+
             </div>
         </section>
 
-        <!-- MAIN DETAILS LAYOUT -->
-        <div class="details-layout">
+        <!-- Tournament Information -->
+        <section class="details-layout">
 
-            <!-- LEFT CONTENT -->
             <div class="details-main">
 
-                <!-- OVERVIEW AND RULES -->
-                <section class="details-card">
-                    <h2>Overview & Rules</h2>
+                <!-- Overview -->
+                <div class="details-card">
+                    <h2>Tournament Overview</h2>
 
                     <p>
-                        The Valorant Campus Cup 2026 is an exciting
-                        inter-college esports competition where teams
-                        compete against each other to become champions.
+                        Welcome to <strong>
+                            <%= tournament.title %>
+                        </strong>,
+                        an exciting <%= tournament.game %> esports competition
+                            hosted by E-KHEL.
                     </p>
 
-                    <h3>Tournament Rules</h3>
+                    <p>
+                        Tournament format:
+                        <strong>
+                            <%= tournament.format %>
+                        </strong>.
+                        Participants can check the registration information
+                        and tournament updates on this page.
+                    </p>
+                </div>
+
+                <!-- Rules -->
+                <div class="details-card">
+                    <h2>Tournament Rules</h2>
 
                     <ul>
-                        <li>Each team must have five players.</li>
                         <li>All participants must follow fair-play rules.</li>
-                        <li>Teams must be ready before their scheduled matches.</li>
-                        <li>Cheating and unauthorized software are prohibited.</li>
-                        <li>Organizers' decisions must be respected.</li>
+                        <li>Teams must follow the selected tournament format.</li>
+                        <li>Cheating and unfair gameplay are prohibited.</li>
+                        <li>Participants must follow organizer instructions.</li>
+                        <li>Final decisions regarding disputes are made by the organizer.</li>
                     </ul>
-                </section>
+                </div>
 
-                <!-- EVENT SCHEDULE -->
-                <section class="details-card">
+                <!-- Event Schedule -->
+                <div class="details-card">
                     <h2>Event Schedule</h2>
 
-                    <div class="schedule-table-wrapper">
-                        <table class="schedule-table">
-                            <thead>
-                                <tr>
-                                    <th>Event</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
 
-                            <tbody>
+                        <tbody>
+                            <% tournament.schedule.forEach(item=> { %>
                                 <tr>
-                                    <td>Registration Opens</td>
-                                    <td>December 10, 2026</td>
-                                    <td>Completed</td>
+                                    <td>
+                                        <%= item.event %>
+                                    </td>
+                                    <td>
+                                        <%= item.date %>
+                                    </td>
                                 </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
 
-                                <tr>
-                                    <td>Registration Closes</td>
-                                    <td>December 20, 2026</td>
-                                    <td>Upcoming</td>
-                                </tr>
+                <!-- Registered Teams -->
+                <div class="details-card">
+                    <h2>Registered Teams / Participants</h2>
 
-                                <tr>
-                                    <td>Group Stage</td>
-                                    <td>December 22, 2026</td>
-                                    <td>Upcoming</td>
-                                </tr>
-
-                                <tr>
-                                    <td>Grand Final</td>
-                                    <td>December 25, 2026</td>
-                                    <td>Upcoming</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="team-list">
+                        <% tournament.teams.forEach((team, index)=> { %>
+                            <div class="team-item">
+                                <span>
+                                    <%= index + 1 %>.
+                                </span>
+                                <strong>
+                                    <%= team %>
+                                </strong>
+                            </div>
+                            <% }) %>
                     </div>
-                </section>
+                </div>
 
             </div>
 
-            <!-- RIGHT SIDEBAR -->
+            <!-- Sidebar -->
             <aside class="details-sidebar">
 
-                <!-- REGISTRATION DETAILS -->
-                <section class="details-card registration-card">
+                <div class="details-card" id="registration">
                     <h2>Registration Details</h2>
 
                     <div class="registration-item">
                         <span>Registration Status</span>
-                        <strong class="open-status">Open</strong>
+                        <strong>
+                            <%= tournament.statusLabel %>
+                        </strong>
                     </div>
 
                     <div class="registration-item">
-                        <span>Team Size</span>
-                        <strong>5 Players</strong>
+                        <span>Game</span>
+                        <strong>
+                            <%= tournament.game %>
+                        </strong>
                     </div>
 
                     <div class="registration-item">
-                        <span>Maximum Teams</span>
-                        <strong>32 Teams</strong>
+                        <span>Format</span>
+                        <strong>
+                            <%= tournament.format %>
+                        </strong>
                     </div>
 
                     <div class="registration-item">
-                        <span>Registered Teams</span>
-                        <strong>24 Teams</strong>
+                        <span>Maximum Capacity</span>
+                        <strong>
+                            <%= tournament.capacity %>
+                        </strong>
                     </div>
 
                     <div class="registration-item">
-                        <span>Entry Fee</span>
-                        <strong>Free</strong>
+                        <span>Registered</span>
+                        <strong>
+                            <%= tournament.registered %>
+                        </strong>
                     </div>
 
-                    <a href="#" class="sidebar-join-btn">
-                        Join Tournament
+                    <div class="registration-item">
+                        <span>Available Slots</span>
+                        <strong>
+                            <%= Math.max(0, tournament.capacity - tournament.registered) %>
+                        </strong>
+                    </div>
+
+                    <div class="registration-item">
+                        <span>Tournament Date</span>
+                        <strong>
+                            <%= tournament.date %>
+                        </strong>
+                    </div>
+
+                    <a href="/tournaments" class="join-tournament-btn">
+                        Browse More Tournaments
                     </a>
-                </section>
-
-                <!-- REGISTERED TEAMS -->
-                <section class="details-card teams-card">
-                    <h2>Registered Teams</h2>
-
-                    <div class="team-item">
-                        <span class="team-avatar">T1</span>
-                        <div>
-                            <strong>Team Alpha</strong>
-                            <small>5 Players</small>
-                        </div>
-                    </div>
-
-                    <div class="team-item">
-                        <span class="team-avatar">T2</span>
-                        <div>
-                            <strong>Team Phoenix</strong>
-                            <small>5 Players</small>
-                        </div>
-                    </div>
-
-                    <div class="team-item">
-                        <span class="team-avatar">T3</span>
-                        <div>
-                            <strong>Team Legends</strong>
-                            <small>5 Players</small>
-                        </div>
-                    </div>
-
-                    <div class="team-item">
-                        <span class="team-avatar">T4</span>
-                        <div>
-                            <strong>Team Warriors</strong>
-                            <small>5 Players</small>
-                        </div>
-                    </div>
-
-                    <p class="more-teams">And 20 more teams...</p>
-                </section>
+                </div>
 
             </aside>
-        </div>
+
+        </section>
+
     </main>
 
-    <!-- FOOTER -->
-    <footer class="main-footer">
-        <div class="footer-bottom">
-            <p>© <%= new Date().getFullYear() %> E-KHEL. All rights reserved.</p>
-            <p>Esports Tournament Management Platform</p>
-        </div>
+    <!-- Footer -->
+    <footer class="listing-footer">
+        <p>E-KHEL · Esports Tournament Management Platform</p>
+        <p>© <%= new Date().getFullYear() %> E-KHEL. All rights reserved.</p>
     </footer>
 
 </body>

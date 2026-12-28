@@ -28,7 +28,21 @@ const tournaments = [
         capacity: 32,
         status: 'open',
         statusLabel: 'Registration Open',
-        gameClass: 'valorant'
+        gameClass: 'valorant',
+
+        schedule: [
+            { event: 'Registration Opens', date: 'Dec 10, 2026' },
+            { event: 'Registration Closes', date: 'Dec 20, 2026' },
+            { event: 'Group Stage', date: 'Dec 22, 2026' },
+            { event: 'Grand Final', date: 'Dec 24, 2026' }
+        ],
+
+        teams: [
+            'Team Alpha',
+            'Team Phoenix',
+            'Team Legends',
+            'Team Warriors'
+        ]
     },
     {
         id: 2,
@@ -40,7 +54,21 @@ const tournaments = [
         capacity: 16,
         status: 'live',
         statusLabel: 'LIVE NOW',
-        gameClass: 'cs'
+        gameClass: 'cs',
+
+        schedule: [
+            { event: 'Registration Opens', date: 'Dec 05, 2026' },
+            { event: 'Registration Closes', date: 'Dec 15, 2026' },
+            { event: 'Group Stage', date: 'Dec 17, 2026' },
+            { event: 'Grand Final', date: 'Dec 19, 2026' }
+        ],
+
+        teams: [
+            'CS Warriors',
+            'Elite Five',
+            'Night Raiders',
+            'Cyber Squad'
+        ]
     },
     {
         id: 3,
@@ -52,7 +80,21 @@ const tournaments = [
         capacity: 16,
         status: 'closing',
         statusLabel: 'Closing Soon',
-        gameClass: 'dota'
+        gameClass: 'dota',
+
+        schedule: [
+            { event: 'Registration Opens', date: 'Dec 15, 2026' },
+            { event: 'Registration Closes', date: 'Dec 27, 2026' },
+            { event: 'Group Stage', date: 'Dec 28, 2026' },
+            { event: 'Grand Final', date: 'Dec 30, 2026' }
+        ],
+
+        teams: [
+            'Ancient Guardians',
+            'Dire Wolves',
+            'Radiant Stars',
+            'The Invincibles'
+        ]
     },
     {
         id: 4,
@@ -64,7 +106,21 @@ const tournaments = [
         capacity: 24,
         status: 'open',
         statusLabel: 'Registration Open',
-        gameClass: 'rocket'
+        gameClass: 'rocket',
+
+        schedule: [
+            { event: 'Registration Opens', date: 'Dec 20, 2026' },
+            { event: 'Registration Closes', date: 'Jan 02, 2027' },
+            { event: 'Qualification Matches', date: 'Jan 04, 2027' },
+            { event: 'Grand Final', date: 'Jan 06, 2027' }
+        ],
+
+        teams: [
+            'Rocket Riders',
+            'Turbo United',
+            'Goal Hunters',
+            'Aerial Kings'
+        ]
     },
     {
         id: 5,
@@ -76,7 +132,21 @@ const tournaments = [
         capacity: 25,
         status: 'open',
         statusLabel: 'Registration Open',
-        gameClass: 'bgmi'
+        gameClass: 'bgmi',
+
+        schedule: [
+            { event: 'Registration Opens', date: 'Dec 25, 2026' },
+            { event: 'Registration Closes', date: 'Jan 08, 2027' },
+            { event: 'Qualifier Matches', date: 'Jan 10, 2027' },
+            { event: 'Final Match', date: 'Jan 12, 2027' }
+        ],
+
+        teams: [
+            'Battleground Kings',
+            'Squad X',
+            'Final Circle',
+            'Chicken Dinner'
+        ]
     },
     {
         id: 6,
@@ -88,7 +158,21 @@ const tournaments = [
         capacity: 64,
         status: 'upcoming',
         statusLabel: 'Upcoming',
-        gameClass: 'valorant'
+        gameClass: 'valorant',
+
+        schedule: [
+            { event: 'Registration Opens', date: 'Jan 01, 2027' },
+            { event: 'Registration Closes', date: 'Jan 13, 2027' },
+            { event: 'Qualifier Matches', date: 'Jan 15, 2027' },
+            { event: 'Final Duel', date: 'Jan 16, 2027' }
+        ],
+
+        teams: [
+            'Shadow',
+            'Phantom',
+            'Reaper',
+            'Viper'
+        ]
     }
 ];
 
@@ -114,9 +198,21 @@ app.get('/tournaments', (req, res) => {
     });
 });
 
-// Tournament Details route
-app.get('/tournament-details', (req, res) => {
-    res.render('tournament-details');
+// Dynamic Tournament Details route
+app.get('/tournaments/:id', (req, res) => {
+    const tournamentId = Number(req.params.id);
+
+    const tournament = tournaments.find(
+        item => item.id === tournamentId
+    );
+
+    if (!tournament) {
+        return res.status(404).send('Tournament not found');
+    }
+
+    res.render('tournament-details', {
+        tournament: tournament
+    });
 });
 
 // Start server
