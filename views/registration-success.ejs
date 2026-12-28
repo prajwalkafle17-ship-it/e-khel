@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | E-KHEL</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/registration-success.css">
+</head>
+
+<body>
+
+    <main class="success-page">
+        <div class="success-container">
+
+            <div class="success-icon">✓</div>
+
+            <h1>Registration Successful!</h1>
+
+            <p class="success-message">
+                Your registration has been received successfully.
+            </p>
+
+            <div class="success-card">
+
+                <h2>Registration Details</h2>
+
+                <div class="detail-row">
+                    <span>Tournament</span>
+                    <strong>
+                        <%= tournament.title %>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Game</span>
+                    <strong>
+                        <%= tournament.game %>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Team / Player Name</span>
+                    <strong>
+                        <%= registration.teamName %>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Captain Name</span>
+                    <strong>
+                        <%= registration.captainName %>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Email</span>
+                    <strong>
+                        <%= registration.email %>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Game ID</span>
+                    <strong>
+                        <%= registration.gameId %>
+                    </strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Registration ID</span>
+                    <strong>#EKH<%= registration.id %></strong>
+                </div>
+
+            </div>
+
+            <div class="success-actions">
+
+                <a href="/tournaments/<%= tournament.id %>/register" class="success-btn">
+                    Register Another Team
+                </a>
+
+                <a href="/tournaments" class="browse-btn">
+                    Browse More Tournaments
+                </a>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

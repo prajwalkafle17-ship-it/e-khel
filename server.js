@@ -16,6 +16,9 @@ app.set('views', path.join(__dirname, 'views'));
 // Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Handle form submissions
+app.use(express.urlencoded({ extended: true }));
+
 // Sample tournament data
 const tournaments = [
     {
@@ -29,14 +32,12 @@ const tournaments = [
         status: 'open',
         statusLabel: 'Registration Open',
         gameClass: 'valorant',
-
         schedule: [
             { event: 'Registration Opens', date: 'Dec 10, 2026' },
             { event: 'Registration Closes', date: 'Dec 20, 2026' },
             { event: 'Group Stage', date: 'Dec 22, 2026' },
             { event: 'Grand Final', date: 'Dec 24, 2026' }
         ],
-
         teams: [
             'Team Alpha',
             'Team Phoenix',
@@ -55,14 +56,12 @@ const tournaments = [
         status: 'live',
         statusLabel: 'LIVE NOW',
         gameClass: 'cs',
-
         schedule: [
             { event: 'Registration Opens', date: 'Dec 05, 2026' },
             { event: 'Registration Closes', date: 'Dec 15, 2026' },
             { event: 'Group Stage', date: 'Dec 17, 2026' },
             { event: 'Grand Final', date: 'Dec 19, 2026' }
         ],
-
         teams: [
             'CS Warriors',
             'Elite Five',
@@ -81,14 +80,12 @@ const tournaments = [
         status: 'closing',
         statusLabel: 'Closing Soon',
         gameClass: 'dota',
-
         schedule: [
             { event: 'Registration Opens', date: 'Dec 15, 2026' },
             { event: 'Registration Closes', date: 'Dec 27, 2026' },
             { event: 'Group Stage', date: 'Dec 28, 2026' },
             { event: 'Grand Final', date: 'Dec 30, 2026' }
         ],
-
         teams: [
             'Ancient Guardians',
             'Dire Wolves',
@@ -107,14 +104,12 @@ const tournaments = [
         status: 'open',
         statusLabel: 'Registration Open',
         gameClass: 'rocket',
-
         schedule: [
             { event: 'Registration Opens', date: 'Dec 20, 2026' },
             { event: 'Registration Closes', date: 'Jan 02, 2027' },
             { event: 'Qualification Matches', date: 'Jan 04, 2027' },
             { event: 'Grand Final', date: 'Jan 06, 2027' }
         ],
-
         teams: [
             'Rocket Riders',
             'Turbo United',
@@ -133,14 +128,12 @@ const tournaments = [
         status: 'open',
         statusLabel: 'Registration Open',
         gameClass: 'bgmi',
-
         schedule: [
             { event: 'Registration Opens', date: 'Dec 25, 2026' },
             { event: 'Registration Closes', date: 'Jan 08, 2027' },
             { event: 'Qualifier Matches', date: 'Jan 10, 2027' },
             { event: 'Final Match', date: 'Jan 12, 2027' }
         ],
-
         teams: [
             'Battleground Kings',
             'Squad X',
@@ -159,14 +152,12 @@ const tournaments = [
         status: 'upcoming',
         statusLabel: 'Upcoming',
         gameClass: 'valorant',
-
         schedule: [
             { event: 'Registration Opens', date: 'Jan 01, 2027' },
             { event: 'Registration Closes', date: 'Jan 13, 2027' },
             { event: 'Qualifier Matches', date: 'Jan 15, 2027' },
             { event: 'Final Duel', date: 'Jan 16, 2027' }
         ],
-
         teams: [
             'Shadow',
             'Phantom',
@@ -175,6 +166,35 @@ const tournaments = [
         ]
     }
 ];
+
+// Store tournament registrations temporarily
+const registrations = [];
+
+// Display registration form with an error message and previous data
+function showRegistrationError(res, tournamentId, message, formData = {}) {
+    const tournament = tournaments.find(
+        item => item.id === tournamentId
+    );
+
+    if (!tournament) {
+        return res.status(404).send('Tournament not found');
+    }
+
+    return res.status(400).render('tournament-register', {
+        tournament: tournament,
+        errorMessage: message,
+        formData: formData
+    });
+}
+
+// Display separate error page for full tournaments
+function showFullRegistrationError(res, tournamentId, message) {
+    return res.status(400).render('registration-error', {
+        tournamentId: tournamentId,
+        message: message,
+        formData: {}
+    });
+}
 
 // Homepage route
 app.get('/', (req, res) => {
@@ -191,14 +211,284 @@ app.get('/register', (req, res) => {
     res.render('register');
 });
 
-// Tournament Listing route
+// Tournament listing route
 app.get('/tournaments', (req, res) => {
     res.render('tournaments', {
         tournaments: tournaments
     });
 });
 
-// Dynamic Tournament Details route
+// Tournament registration page route
+app.get('/tournaments/:id/register', (req, res) => {
+    const tournamentId = Number(req.params.id);
+
+    const tournament = tournaments.find(
+        item => item.id === tournamentId
+    );
+
+    if (!tournament) {
+        return res.status(404).send('Tournament not found');
+    }
+
+    if (tournament.registered >= tournament.capacity) {
+        return showFullRegistrationError(
+            res,
+            tournamentId,
+            'Tournament registration is currently full.'
+        );
+    }
+
+    res.render('tournament-register', {
+        tournament: tournament,
+        formData: {},
+        errorMessage: ''
+    });
+});
+
+// Handle tournament registration form submission
+app.post('/tournaments/:id/register', (req, res) => {
+    const tournamentId = Number(req.params.id);
+
+    const tournament = tournaments.find(
+        item => item.id === tournamentId
+    );
+
+    if (!tournament) {
+        return res.status(404).send('Tournament not found');
+    }
+
+    if (tournament.registered >= tournament.capacity) {
+        return showFullRegistrationError(
+            res,
+            tournamentId,
+            'Tournament registration is currently full.'
+        );
+    }
+
+    const {
+        captainName,
+        email,
+        phone,
+        teamName,
+        gameId,
+        teamMembers,
+        terms
+    } = req.body;
+
+    // Clean submitted values
+    const cleanedCaptainName = typeof captainName === 'string' ? captainName.trim() : '';
+    const cleanedEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const cleanedPhone = typeof phone === 'string' ? phone.replace(/[\s-]/g, '') : '';
+    const cleanedTeamName = typeof teamName === 'string' ? teamName.trim() : '';
+    const cleanedGameId = typeof gameId === 'string' ? gameId.trim() : '';
+    const cleanedTeamMembers = typeof teamMembers === 'string' ? teamMembers.trim() : '';
+
+    // Validate required fields
+    if (
+        !cleanedCaptainName ||
+        !cleanedEmail ||
+        !cleanedPhone ||
+        !cleanedTeamName ||
+        !cleanedGameId ||
+        terms !== 'accepted'
+    ) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Please complete all required fields.',
+            req.body
+        );
+    }
+
+    // Validate captain name
+    const captainNamePattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+
+    if (!captainNamePattern.test(cleanedCaptainName)) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Please enter a valid captain name using letters only.',
+            req.body
+        );
+    }
+
+    // Validate team name
+    const teamNamePattern = /^(?=.*[A-Za-z])[A-Za-z0-9]+(?:[ '-][A-Za-z0-9]+)*$/;
+
+    if (!teamNamePattern.test(cleanedTeamName)) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Please enter a valid team name containing at least one letter.',
+            req.body
+        );
+    }
+
+    // Validate Game ID
+    const gameIdPattern = /^[A-Za-z0-9_-]{3,30}$/;
+
+    if (!gameIdPattern.test(cleanedGameId)) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Please enter a valid Game ID (3-30 characters, letters, numbers, underscores, or hyphens only).',
+            req.body
+        );
+    }
+
+    // Validate email format
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(cleanedEmail)) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Please enter a valid email address.',
+            req.body
+        );
+    }
+
+    // Validate Nepalese phone number
+    const phonePattern = /^(?:\+977)?9[678]\d{8}$/;
+
+    if (!phonePattern.test(cleanedPhone)) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Please enter a valid Nepalese mobile number.',
+            req.body
+        );
+    }
+
+    // Determine required team size
+    const teamSizes = {
+        '5V5': 5,
+        '3V3': 3,
+        'SQUADS': 4,
+        '1V1': 1
+    };
+
+    const requiredTeamSize = teamSizes[tournament.format];
+
+    if (!requiredTeamSize) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Invalid tournament format.',
+            req.body
+        );
+    }
+
+    // Convert team member input into an array
+    const teamMemberList = cleanedTeamMembers
+        ? cleanedTeamMembers.split(/[,\n]+/).map(member => member.trim()).filter(Boolean)
+        : [];
+
+    // Validate number of additional team members
+    const requiredAdditionalMembers = requiredTeamSize - 1;
+
+    if (teamMemberList.length !== requiredAdditionalMembers) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            `This ${tournament.format} tournament requires ${requiredAdditionalMembers} additional team member(s), excluding the captain.`,
+            req.body
+        );
+    }
+
+    // Validate individual team member names
+    const memberNamePattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
+
+    for (const member of teamMemberList) {
+        if (!memberNamePattern.test(member)) {
+            return showRegistrationError(
+                res,
+                tournamentId,
+                'Please enter valid team member names using letters only.',
+                req.body
+            );
+        }
+    }
+
+    // Check duplicate names within the team, including captain
+    const allTeamNames = [
+        cleanedCaptainName,
+        ...teamMemberList
+    ].map(name => name.toLowerCase());
+
+    const uniqueTeamNames = new Set(allTeamNames);
+
+    if (uniqueTeamNames.size !== allTeamNames.length) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'Duplicate player names are not allowed. Each team member must have a different name.',
+            req.body
+        );
+    }
+
+    // Check duplicate team name in the same tournament
+    const normalizedTeamName = cleanedTeamName.toLowerCase().replace(/\s+/g, ' ');
+
+    const duplicateTeam = registrations.find(registration =>
+        registration.tournamentId === tournament.id &&
+        registration.teamName.toLowerCase().replace(/\s+/g, ' ') === normalizedTeamName
+    );
+
+    if (duplicateTeam) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'This team name is already registered in this tournament. Please choose another team name.',
+            req.body
+        );
+    }
+
+    // Check duplicate registration
+    const duplicateRegistration = registrations.find(registration =>
+        registration.tournamentId === tournament.id &&
+        (
+            registration.email === cleanedEmail ||
+            registration.gameId.toLowerCase() === cleanedGameId.toLowerCase()
+        )
+    );
+
+    if (duplicateRegistration) {
+        return showRegistrationError(
+            res,
+            tournamentId,
+            'You have already registered for this tournament using this email or Game ID.',
+            req.body
+        );
+    }
+
+    // Store registration temporarily
+    const registration = {
+        id: registrations.length + 1,
+        tournamentId: tournament.id,
+        tournamentName: tournament.title,
+        captainName: cleanedCaptainName,
+        email: cleanedEmail,
+        phone: cleanedPhone,
+        teamName: cleanedTeamName,
+        gameId: cleanedGameId,
+        teamMembers: teamMemberList,
+        registeredAt: new Date()
+    };
+
+    registrations.push(registration);
+
+    // Update registered count
+    tournament.registered += 1;
+
+    // Show confirmation page
+    res.render('registration-success', {
+        tournament: tournament,
+        registration: registration
+    });
+});
+
+// Dynamic tournament details route
 app.get('/tournaments/:id', (req, res) => {
     const tournamentId = Number(req.params.id);
 

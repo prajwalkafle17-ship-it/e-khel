@@ -1,0 +1,195 @@
+/* Tournament Registration Page */
+
+.register-page {
+    min-height: 100vh;
+    padding: 60px 20px 80px;
+    background: #0b1020;
+    color: #ffffff;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.register-page .back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #a5b4fc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.register-page .register-heading {
+    margin-bottom: 30px;
+}
+
+.register-heading h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.register-heading p {
+    color: #aab3c5;
+    line-height: 1.6;
+}
+
+.register-heading strong {
+    color: #a78bfa;
+}
+
+.tournament-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.tournament-summary span {
+    padding: 10px 15px;
+    background: #171f35;
+    border: 1px solid #29344f;
+    border-radius: 8px;
+    color: #d5dbea;
+    font-size: 13px;
+}
+
+.registration-form {
+    width: 100%;
+    padding: 32px;
+    background: #141c30;
+    border: 1px solid #29344f;
+    border-radius: 14px;
+}
+
+.registration-form h2 {
+    margin-bottom: 25px;
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.registration-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.registration-form .form-group label {
+    color: #dce3f2;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registration-form input:not([type="checkbox"]),
+.registration-form textarea {
+    width: 100%;
+    padding: 14px 15px;
+    background: #0b1222;
+    border: 1px solid #34415d;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.registration-form input:focus,
+.registration-form textarea:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.registration-form input::placeholder,
+.registration-form textarea::placeholder {
+    color: #75819a;
+}
+
+.registration-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.registration-form .form-group:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.registration-form input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: #8b5cf6;
+}
+
+.registration-form .form-group:has(input[type="checkbox"]) label {
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.registration-form button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #7952e8;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.registration-form button[type="submit"]:hover {
+    background: #6340cc;
+}
+
+.register-page~footer {
+    text-align: center;
+    padding: 25px 15px;
+    background: #080d19;
+    color: #aab3c5;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .register-page {
+        padding: 35px 15px 55px;
+    }
+
+    .register-heading h1 {
+        font-size: 25px;
+    }
+
+    .registration-form {
+        padding: 22px 17px;
+    }
+
+    .tournament-summary {
+        flex-direction: column;
+    }
+
+    .tournament-summary span {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Registration Validation Error */
+.form-error-message {
+    margin: 20px 0;
+    padding: 15px 18px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    border-radius: 8px;
+    color: #ff7777;
+    line-height: 1.6;
+}
+
+.form-error-message strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #ff5555;
+}

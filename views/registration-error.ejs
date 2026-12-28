@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-KHEL | Registration Error</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/registration-error.css">
+</head>
+
+<body>
+
+    <main class="error-page">
+        <div class="error-container">
+
+            <div class="error-icon">!</div>
+
+            <h1>Registration Unsuccessful</h1>
+
+            <p class="error-message">
+                <%= message %>
+            </p>
+
+            <div class="error-actions">
+
+                <form action="/tournaments/<%= tournamentId %>/register/restore" method="POST">
+
+                    <input type="hidden" name="captainName" value="<%= formData?.captainName || '' %>">
+
+                    <input type="hidden" name="email" value="<%= formData?.email || '' %>">
+
+                    <input type="hidden" name="phone" value="<%= formData?.phone || '' %>">
+
+                    <input type="hidden" name="teamName" value="<%= formData?.teamName || '' %>">
+
+                    <input type="hidden" name="gameId" value="<%= formData?.gameId || '' %>">
+
+                    <input type="hidden" name="teamMembers" value="<%= formData?.teamMembers || '' %>">
+
+                    <input type="hidden" name="terms" value="<%= formData?.terms || '' %>">
+
+                    <button type="submit" class="retry-btn">
+                        Return to Registration
+                    </button>
+
+                </form>
+
+                <a href="/tournaments" class="browse-btn">
+                    Browse Tournaments
+                </a>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

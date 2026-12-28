@@ -1,0 +1,139 @@
+.success-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #0b1020;
+    color: #ffffff;
+}
+
+.success-container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #173d32;
+    color: #4ade80;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.success-container h1 {
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.success-message {
+    color: #aab3c5;
+    margin-bottom: 30px;
+}
+
+.success-card {
+    padding: 28px;
+    background: #141c30;
+    border: 1px solid #29344f;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.success-card h2 {
+    margin-bottom: 22px;
+    font-size: 20px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #29344f;
+}
+
+.detail-row span {
+    color: #aab3c5;
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Success Page Buttons */
+.success-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.success-actions a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 210px;
+    min-height: 48px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.success-actions .success-btn {
+    background: #7952e8;
+}
+
+.success-actions .success-btn:hover {
+    background: #6340cc;
+}
+
+.success-actions .browse-btn {
+    background: #26334d;
+}
+
+.success-actions .browse-btn:hover {
+    background: #344563;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .success-container h1 {
+        font-size: 25px;
+    }
+
+    .success-card {
+        padding: 20px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+
+    .success-actions {
+        flex-direction: column;
+    }
+
+    .success-actions a {
+        width: 100%;
+    }
+}

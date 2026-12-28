@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>E-KHEL | Register for <%= tournament.title %>
+    </title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tournament-register.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">🎮</span>
+            <span>E-KHEL</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/tournaments" class="active">Tournaments</a>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="signup-btn">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="register-page">
+
+        <div class="register-container">
+
+            <a href="/tournaments/<%= tournament.id %>" class="back-link">
+                ← Back to Tournament
+            </a>
+
+            <div class="register-heading">
+                <h1>Tournament Registration</h1>
+
+                <p>
+                    Register for
+                    <strong>
+                        <%= tournament.title %>
+                    </strong>
+                </p>
+
+                <div class="tournament-summary">
+                    <span>Game: <%= tournament.game %></span>
+                    <span>Format: <%= tournament.format %></span>
+                    <span>Date: <%= tournament.date %></span>
+                </div>
+            </div>
+
+            <!-- Validation Error Message -->
+            <% if (typeof errorMessage !=='undefined' && errorMessage) { %>
+                <div class="form-error-message" role="alert">
+                    <strong>Registration Error:</strong>
+                    <%= errorMessage %>
+                </div>
+                <% } %>
+
+                    <!-- Registration Form -->
+                    <form action="/tournaments/<%= tournament.id %>/register" method="POST" class="registration-form">
+
+                        <h2>Participant Information</h2>
+
+                        <div class="form-group">
+                            <label for="captainName">Captain / Participant Name</label>
+
+                            <input type="text" id="captainName" name="captainName" placeholder="Enter your full name"
+                                value="<%= formData?.captainName || '' %>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+
+                            <input type="email" id="email" name="email" placeholder="Enter your email address"
+                                value="<%= formData?.email || '' %>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Contact Number</label>
+
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your contact number"
+                                value="<%= formData?.phone || '' %>" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="teamName">
+                                <%= tournament.format==='1V1' ? 'Participant Name / Game ID' : 'Team Name' %>
+                            </label>
+
+                            <input type="text" id="teamName" name="teamName"
+                                placeholder="Enter your team name or game ID" value="<%= formData?.teamName || '' %>"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gameId">In-game Username / ID</label>
+
+                            <input type="text" id="gameId" name="gameId" placeholder="Enter your in-game username"
+                                value="<%= formData?.gameId || '' %>" required>
+                        </div>
+
+                        <% if (tournament.format !=='1V1' ) { %>
+
+                            <div class="form-group">
+                                <label for="teamMembers">Team Members</label>
+
+                                <textarea id="teamMembers" name="teamMembers" rows="4"
+                                    placeholder="Enter team member names, one per line"
+                                    required><%= formData?.teamMembers || '' %></textarea>
+                            </div>
+
+                            <% } %>
+
+                                <div class="form-group">
+                                    <label for="terms">
+                                        <input type="checkbox" id="terms" name="terms" value="accepted"
+                                            <%=formData?.terms==='accepted' ? 'checked' : '' %>
+                                        required>
+
+                                        I agree to follow the tournament rules and regulations.
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="signup-btn">
+                                    Submit Registration
+                                </button>
+
+                    </form>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>E-KHEL · Esports Tournament Management Platform</p>
+        <p>© <%= new Date().getFullYear() %> E-KHEL. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
