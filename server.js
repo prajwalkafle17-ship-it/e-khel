@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
 import User from './models/User.js';
+import session from 'express-session';
 
 const app = express();
 const PORT = 3000;
@@ -20,6 +21,24 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Handle form submissions
 app.use(express.urlencoded({ extended: true }));
+
+// Configure user sessions
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: false,
+        httpOnly: true,
+        maxAge: 1000 * 60 * 60 * 24
+    }
+}));
+
+// Make session data available to EJS
+app.use((req, res, next) => {
+    res.locals.session = req.session;
+    next();
+});
 
 // Sample tournament data
 const tournaments = [
@@ -200,12 +219,109 @@ function showFullRegistrationError(res, tournamentId, message) {
 
 // Homepage route
 app.get('/', (req, res) => {
-    res.render('index');
+    res.render('index', {
+        session: req.session
+    });
 });
 
 // Login page route
 app.get('/login', (req, res) => {
-    res.render('login');
+    res.render('login', {
+        errorMessage: '',
+        successMessage: '',
+        email: ''
+    });
+});
+
+// Handle user login
+app.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const cleanedEmail =
+            typeof email === 'string' ? email.trim().toLowerCase() : '';
+
+        // Check required fields
+        if (!cleanedEmail || typeof password !== 'string' || !password) {
+            return res.status(400).render('login', {
+                errorMessage: 'Please enter your email and password.',
+                successMessage: '',
+                email: cleanedEmail
+            });
+        }
+
+        // Find user by email
+        const user = await User.findOne({
+            where: { email: cleanedEmail }
+        });
+
+        // Check whether account exists
+        if (!user) {
+            return res.status(401).render('login', {
+                errorMessage: 'Invalid email or password.',
+                successMessage: '',
+                email: cleanedEmail
+            });
+        }
+
+        // Verify password
+        const isPasswordValid = await bcrypt.compare(
+            password,
+            user.password_hash
+        );
+
+        if (!isPasswordValid) {
+            return res.status(401).render('login', {
+                errorMessage: 'Invalid email or password.',
+                successMessage: '',
+                email: cleanedEmail
+            });
+        }
+
+        // Regenerate session after successful login
+        req.session.regenerate((error) => {
+            if (error) {
+                console.error('Session regeneration error:', error);
+
+                return res.status(500).render('login', {
+                    errorMessage: 'Unable to log in. Please try again.',
+                    successMessage: '',
+                    email: cleanedEmail
+                });
+            }
+
+            // Store user information in session
+            req.session.userId = user.id;
+            req.session.userName = user.full_name;
+            req.session.userEmail = user.email;
+            req.session.userRole = user.role;
+
+            // Redirect after successful login
+            return res.redirect('/');
+        });
+
+    } catch (error) {
+        console.error('Login error:', error);
+
+        return res.status(500).render('login', {
+            errorMessage: 'Something went wrong. Please try again.',
+            successMessage: '',
+            email: ''
+        });
+    }
+});
+
+// Logout route
+app.get('/logout', (req, res) => {
+    req.session.destroy((error) => {
+        if (error) {
+            console.error('Logout error:', error);
+            return res.status(500).send('Unable to log out.');
+        }
+
+        res.clearCookie('connect.sid');
+        return res.redirect('/');
+    });
 });
 
 // Registration page route

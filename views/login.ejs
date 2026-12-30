@@ -1,3 +1,4 @@
+```ejs
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,24 +14,16 @@
 
 <body class="auth-page">
 
-    <!-- Header -->
     <header class="auth-header">
-
         <a href="/" class="auth-logo">
             <span class="auth-logo-icon">🎮</span>
             <span>E-KHEL</span>
         </a>
 
-        <a href="/" class="back-home">
-            ← Back to Home
-        </a>
-
+        <a href="/" class="back-home">← Back to Home</a>
     </header>
 
-
-    <!-- Login Container -->
     <main class="auth-main">
-
         <div class="auth-card">
 
             <span class="auth-badge">EXISTING MEMBER</span>
@@ -42,49 +35,63 @@
                 or admin dashboard.
             </p>
 
+            <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+                <p class="form-error"><%= errorMessage %></p>
+            <% } %>
 
-            <!-- Login Form -->
-            <form class="auth-form" id="loginForm">
+            <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+                <p class="form-success"><%= successMessage %></p>
+            <% } %>
 
-                <!-- Email -->
+            <form class="auth-form" id="loginForm" action="/login" method="POST">
+
                 <div class="form-group">
-
                     <label for="email">Email Address</label>
 
                     <div class="input-wrapper">
                         <span class="input-icon">✉</span>
 
-                        <input type="email" id="email" name="email" placeholder="Enter your email address"
-                            autocomplete="email" required>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            value="<%= typeof email !== 'undefined' ? email : '' %>"
+                            required
+                        >
                     </div>
 
                     <small class="validation-message" id="emailMessage"></small>
-
                 </div>
 
-
-                <!-- Password -->
                 <div class="form-group">
-
                     <label for="password">Password</label>
 
                     <div class="input-wrapper">
                         <span class="input-icon">🔒</span>
 
-                        <input type="password" id="password" name="password" placeholder="Enter your password"
-                            autocomplete="current-password" required>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
 
-                        <button type="button" class="password-toggle" id="togglePassword" aria-label="Show password">
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
                             Show
                         </button>
                     </div>
-
                 </div>
 
-
-                <!-- Remember Me and Forgot Password -->
                 <div class="form-options">
-
                     <label class="remember-option">
                         <input type="checkbox" name="remember" id="remember">
                         <span>Keep me signed in</span>
@@ -93,38 +100,28 @@
                     <a href="#" class="forgot-link">
                         Forgot password?
                     </a>
-
                 </div>
 
-
-                <!-- Submit Button -->
                 <button type="submit" class="auth-submit">
                     Sign In
                 </button>
 
             </form>
 
-
-            <!-- Registration Link -->
             <div class="auth-switch">
                 <p>
                     New to E-KHEL?
-                    <a href="/register">
-                        Create an account →
-                    </a>
+                    <a href="/register">Create an account →</a>
                 </p>
             </div>
 
         </div>
-
     </main>
 
-
-    <!-- Footer -->
     <footer class="auth-footer">
         E-KHEL Tournament Management Platform · Secure Role-Based Access
     </footer>
 
 </body>
-
 </html>
+```
