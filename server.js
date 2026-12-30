@@ -40,6 +40,30 @@ app.use((req, res, next) => {
     next();
 });
 
+// Check whether the user is logged in
+function requireLogin(req, res, next) {
+    if (!req.session.userId) {
+        return res.redirect('/login');
+    }
+
+    next();
+}
+
+// Check whether the user has an allowed role
+function requireRole(...allowedRoles) {
+    return (req, res, next) => {
+        if (!req.session.userId) {
+            return res.redirect('/login');
+        }
+
+        if (!allowedRoles.includes(req.session.userRole)) {
+            return res.status(403).send('Access denied. You do not have permission to view this page.');
+        }
+
+        next();
+    };
+}
+
 // Sample tournament data
 const tournaments = [
     {
@@ -431,15 +455,16 @@ app.post('/register', async (req, res) => {
         });
     }
 });
-// Tournament listing route
-app.get('/tournaments', (req, res) => {
+
+// Tournament listing route (login required)
+app.get('/tournaments', requireLogin, (req, res) => {
     res.render('tournaments', {
         tournaments: tournaments
     });
 });
 
 // Tournament registration page route
-app.get('/tournaments/:id/register', (req, res) => {
+app.get('/tournaments/:id/register', requireRole('player'), (req, res) => {
     const tournamentId = Number(req.params.id);
 
     const tournament = tournaments.find(
@@ -466,7 +491,7 @@ app.get('/tournaments/:id/register', (req, res) => {
 });
 
 // Handle tournament registration form submission
-app.post('/tournaments/:id/register', (req, res) => {
+app.post('/tournaments/:id/register', requireRole('player'), (req, res) => {
     const tournamentId = Number(req.params.id);
 
     const tournament = tournaments.find(
@@ -709,7 +734,7 @@ app.post('/tournaments/:id/register', (req, res) => {
 });
 
 // Dynamic tournament details route
-app.get('/tournaments/:id', (req, res) => {
+app.get('/tournaments/:id', requireLogin, (req, res) => {
     const tournamentId = Number(req.params.id);
 
     const tournament = tournaments.find(
