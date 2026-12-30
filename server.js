@@ -2,6 +2,8 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import bcrypt from 'bcryptjs';
+import User from './models/User.js';
 
 const app = express();
 const PORT = 3000;
@@ -211,6 +213,108 @@ app.get('/register', (req, res) => {
     res.render('register');
 });
 
+// Handle user registration form submission
+app.post('/register', async (req, res) => {
+    try {
+        const { fullName, email, password, role } = req.body;
+
+        // Clean submitted values
+        const cleanedFullName =
+            typeof fullName === 'string' ? fullName.trim() : '';
+
+        const cleanedEmail =
+            typeof email === 'string' ? email.trim().toLowerCase() : '';
+
+        // Check required fields
+        if (!cleanedFullName || !cleanedEmail || !password || !role) {
+            return res.status(400).render('register', {
+                errorMessage: 'Please complete all fields.',
+                successMessage: ''
+            });
+        }
+
+        // Validate full name
+        if (cleanedFullName.length > 100) {
+            return res.status(400).render('register', {
+                errorMessage: 'Full name must not exceed 100 characters.',
+                successMessage: ''
+            });
+        }
+
+        // Validate email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(cleanedEmail)) {
+            return res.status(400).render('register', {
+                errorMessage: 'Please enter a valid email address.',
+                successMessage: ''
+            });
+        }
+
+        // Validate password
+        if (password.length < 8 || !/\d/.test(password)) {
+            return res.status(400).render('register', {
+                errorMessage: 'Password must contain at least 8 characters and one number.',
+                successMessage: ''
+            });
+        }
+
+        // Allow only public registration roles
+        const allowedRoles = ['player', 'organizer', 'spectator'];
+
+        if (!allowedRoles.includes(role)) {
+            return res.status(400).render('register', {
+                errorMessage: 'Invalid account role selected.',
+                successMessage: ''
+            });
+        }
+
+        // Check whether email already exists
+        const existingUser = await User.findOne({
+            where: { email: cleanedEmail }
+        });
+
+        if (existingUser) {
+            return res.status(409).render('register', {
+                errorMessage: 'This email address is already registered.',
+                successMessage: ''
+            });
+        }
+
+        // Hash password before storing it
+        const passwordHash = await bcrypt.hash(password, 12);
+
+        // Create new user in MySQL
+        await User.create({
+            full_name: cleanedFullName,
+            email: cleanedEmail,
+            password_hash: passwordHash,
+            role: role
+        });
+
+        // Show registration success
+        return res.status(201).render('register', {
+            errorMessage: '',
+            successMessage: 'Your account has been created successfully. You can now sign in.'
+        });
+
+    } catch (error) {
+        console.error('Registration error:', error);
+
+        // Handle duplicate email database error
+        if (error.name === 'SequelizeUniqueConstraintError') {
+            return res.status(409).render('register', {
+                errorMessage: 'This email address is already registered.',
+                successMessage: ''
+            });
+        }
+
+        return res.status(500).render('register', {
+            errorMessage: 'Something went wrong during registration. Please try again.',
+            successMessage: ''
+        });
+    }
+});
 // Tournament listing route
 app.get('/tournaments', (req, res) => {
     res.render('tournaments', {
@@ -504,6 +608,9 @@ app.get('/tournaments/:id', (req, res) => {
         tournament: tournament
     });
 });
+
+// Check server startup
+console.log('About to start E-KHEL server...');
 
 // Start server
 app.listen(PORT, () => {
