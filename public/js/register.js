@@ -1,34 +1,27 @@
-
 const registerForm = document.getElementById("registerForm");
 
-registerForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+if (registerForm) {
+    registerForm.addEventListener("submit", function (event) {
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const role = document.getElementById("role").value;
 
-    const fullName = document.getElementById("fullName").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const role = document.getElementById("role").value;
+        if (!fullName || !email || !password || !role) {
+            event.preventDefault();
+            alert("Please complete all fields.");
+            return;
+        }
 
-    // Check required fields
-    if (!fullName || !email || !password || !role) {
-        alert("Please complete all fields.");
-        return;
-    }
+        if (password.length < 8) {
+            event.preventDefault();
+            alert("Password must contain at least 8 characters.");
+            return;
+        }
 
-    // Check password length
-    if (password.length < 8) {
-        alert("Password must contain at least 8 characters.");
-        return;
-    }
-
-    // Check password contains a number
-    if (!/\d/.test(password)) {
-        alert("Password must contain at least one number.");
-        return;
-    }
-
-    // Display demonstration message
-    alert("Registration form validated successfully!");
-
-    registerForm.reset();
-});
+        if (!/\d/.test(password)) {
+            event.preventDefault();
+            alert("Password must contain at least one number.");
+        }
+    });
+}
