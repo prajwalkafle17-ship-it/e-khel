@@ -802,22 +802,93 @@ app.post('/tournaments/:id/register', requireRole('player'), (req, res) => {
 });
 
 // Dynamic tournament details route
-app.get('/tournaments/:id', requireLogin, (req, res) => {
-    const tournamentId = Number(req.params.id);
+app.get('/tournaments/:id', requireLogin, async (req, res) => {
+    try {
+        const tournamentId = Number(req.params.id);
 
-    const tournament = tournaments.find(
-        item => item.id === tournamentId
-    );
+        // Validate tournament ID
+        if (!Number.isInteger(tournamentId) || tournamentId <= 0) {
+            return res.status(404).send('Tournament not found');
+        }
 
-    if (!tournament) {
-        return res.status(404).send('Tournament not found');
+        // Fetch tournament with schedules and teams from MySQL
+        const tournamentRecord = await Tournament.findByPk(
+            tournamentId,
+            {
+                include: [
+                    {
+                        model: TournamentSchedule,
+                        as: 'schedules'
+                    },
+                    {
+                        model: TournamentTeam,
+                        as: 'teams'
+                    }
+                ]
+            }
+        );
+
+        // Check whether tournament exists
+        if (!tournamentRecord) {
+            return res.status(404).send('Tournament not found');
+        }
+
+        // Convert database record into the format used by EJS
+        const statusLabels = {
+            open: 'Registration Open',
+            live: 'LIVE NOW',
+            closing: 'Closing Soon',
+            upcoming: 'Upcoming',
+            completed: 'Completed'
+        };
+
+        const formatDate = (date) => {
+            return new Date(`${date}T00:00:00`).toLocaleDateString(
+                'en-US',
+                {
+                    month: 'short',
+                    day: '2-digit',
+                    year: 'numeric'
+                }
+            );
+        };
+
+        const tournament = {
+            id: tournamentRecord.id,
+            title: tournamentRecord.title,
+            game: tournamentRecord.game,
+            format: tournamentRecord.format,
+            date: formatDate(tournamentRecord.tournament_date),
+            registered: tournamentRecord.registered,
+            capacity: tournamentRecord.capacity,
+            status: tournamentRecord.status,
+            statusLabel: statusLabels[tournamentRecord.status],
+            gameClass: tournamentRecord.game_class,
+
+            // Tournament schedules
+            schedule: tournamentRecord.schedules
+                .sort((a, b) => a.id - b.id)
+                .map(item => ({
+                    event: item.event,
+                    date: formatDate(item.event_date)
+                })),
+
+            // Registered teams
+            teams: tournamentRecord.teams
+                .sort((a, b) => a.id - b.id)
+                .map(team => team.team_name)
+        };
+
+        // Render tournament details page
+        res.render('tournament-details', {
+            tournament: tournament
+        });
+
+    } catch (error) {
+        console.error('Tournament details error:', error);
+        res.status(500).send('Unable to load tournament details.');
     }
-
-    res.render('tournament-details', {
-        tournament: tournament
-    });
 });
-
 // Check server startup
 console.log('About to start E-KHEL server...');
 
