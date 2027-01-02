@@ -6,7 +6,31 @@ import bcrypt from 'bcryptjs';
 import User from './models/User.js';
 import session from 'express-session';
 
+import Tournament from './models/Tournament.js';
+import TournamentSchedule from './models/TournamentSchedule.js';
+import TournamentTeam from './models/TournamentTeam.js';
+
+// Tournament model relationships
+Tournament.hasMany(TournamentSchedule, {
+    foreignKey: 'tournament_id',
+    as: 'schedules'
+});
+
+TournamentSchedule.belongsTo(Tournament, {
+    foreignKey: 'tournament_id'
+});
+
+Tournament.hasMany(TournamentTeam, {
+    foreignKey: 'tournament_id',
+    as: 'teams'
+});
+
+TournamentTeam.belongsTo(Tournament, {
+    foreignKey: 'tournament_id'
+});
+
 const app = express();
+
 const PORT = 3000;
 
 const __filename = fileURLToPath(import.meta.url);
@@ -457,10 +481,54 @@ app.post('/register', async (req, res) => {
 });
 
 // Tournament listing route (login required)
-app.get('/tournaments', requireLogin, (req, res) => {
-    res.render('tournaments', {
-        tournaments: tournaments
-    });
+app.get('/tournaments', requireLogin, async (req, res) => {
+    try {
+        // Fetch tournaments from MySQL
+        const tournamentRecords = await Tournament.findAll({
+            order: [['id', 'ASC']]
+        });
+
+        // Convert database records into the format used by EJS
+        const tournaments = tournamentRecords.map(tournament => {
+            const statusLabels = {
+                open: 'Registration Open',
+                live: 'LIVE NOW',
+                closing: 'Closing Soon',
+                upcoming: 'Upcoming',
+                completed: 'Completed'
+            };
+
+            return {
+                id: tournament.id,
+                title: tournament.title,
+                game: tournament.game,
+                format: tournament.format,
+
+                date: new Date(
+                    `${tournament.tournament_date}T00:00:00`
+                ).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: '2-digit',
+                    year: 'numeric'
+                }),
+
+                registered: tournament.registered,
+                capacity: tournament.capacity,
+                status: tournament.status,
+                statusLabel: statusLabels[tournament.status],
+                gameClass: tournament.game_class
+            };
+        });
+
+        // Render tournament listing page
+        res.render('tournaments', {
+            tournaments: tournaments
+        });
+
+    } catch (error) {
+        console.error('Tournament listing error:', error);
+        res.status(500).send('Unable to load tournaments.');
+    }
 });
 
 // Tournament registration page route
